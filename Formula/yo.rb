@@ -1,5 +1,5 @@
 class Yo < Formula
-  desc "Start, find and tear down Claude Code sessions, each on its own git worktree"
+  desc "Start, find and tear down coding sessions, each on its own git worktree"
   homepage "https://github.com/mmobeus/yo"
   version "0.2.3"
   license "MIT"
@@ -23,8 +23,8 @@ class Yo < Formula
 
   def caveats
     <<~EOS
-      Run `yo setup` to install yo's Claude Code skills, settings layer and
-      statusline (and, once, a starting config). Run it again after upgrading.
+      Run `yo setup` to install yo's skills, settings layer and statusline
+      (and, once, a starting config). Run it again after upgrading.
     EOS
   end
 
