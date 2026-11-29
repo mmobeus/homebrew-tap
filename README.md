@@ -15,7 +15,7 @@ brew install yo && yo setup
 | Formula | Description | Source repo |
 |---------|-------------|-------------|
 | [luadata](Formula/luadata.rb) | Parse Lua data files and convert to JSON | [mmobeus/luadata](https://github.com/mmobeus/luadata) |
-| [yo](Formula/yo.rb) | Start, find and tear down Claude Code sessions, each on its own git worktree | [mmobeus/yo](https://github.com/mmobeus/yo) |
+| [yo](Formula/yo.rb) | Start, find and tear down coding sessions, each on its own git worktree | [mmobeus/yo](https://github.com/mmobeus/yo) |
 
 ## How it works
 
