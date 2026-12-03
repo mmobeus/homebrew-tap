@@ -6,7 +6,7 @@ class Yo < Formula
 
   depends_on "jq"
 
-  # The arm64 sha256 comes first: update-formula.yml relies on the order.
+  # update-formula.yml sets each sha256 on the line after its url.
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-darwin_arm64.tar.gz"
@@ -14,6 +14,19 @@ class Yo < Formula
     elsif Hardware::CPU.intel?
       url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-darwin_amd64.tar.gz"
       sha256 "1a6f863a95985e6a177843d35e81893d099a3ab0983235e095d4e8ca4b9525d9"
+    end
+  end
+
+  on_linux do
+    # yo's only runner on Linux.
+    depends_on "tmux"
+
+    if Hardware::CPU.arm?
+      url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-linux_arm64.tar.gz"
+      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+    elsif Hardware::CPU.intel?
+      url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-linux_amd64.tar.gz"
+      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
     end
   end
 

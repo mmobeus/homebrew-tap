@@ -19,8 +19,9 @@ brew install yo && yo setup
 
 ## How it works
 
-Each formula downloads a prebuilt macOS binary (Intel or Apple Silicon) from the
-source project's GitHub Release. Formulas are updated automatically when new
+Each formula downloads a prebuilt binary from the source project's GitHub
+Release: macOS (Intel or Apple Silicon), and for yo, Linux (x86_64 or arm64)
+too. Formulas are updated automatically when new
 releases are published.
 
 ### Automatic formula updates
@@ -87,6 +88,9 @@ In a GitHub Actions workflow, the source repo mints a short-lived token using
       -f "client_payload[sha256_arm64]=${SHA_ARM64}"
 ```
 
+A formula with Linux tarballs also sends `sha256_linux_amd64` and
+`sha256_linux_arm64`; the workflow refuses an update that leaves them out.
+
 `formula` names the file to update (`Formula/<formula>.rb`); it defaults to
 `luadata`, so luadata's release doesn't need it.
 
@@ -102,5 +106,7 @@ The token is scoped to `homebrew-tap` only and expires after one hour.
    `HOMEBREW_APP_PRIVATE_KEY` org secrets
 4. The [update-formula workflow](.github/workflows/update-formula.yml) updates
    `Formula/<formula>.rb`, from the payload's `formula` (`luadata` when it's
-   left out). It sets `version`, then the first `sha256` to the arm64 one and
-   the second to the amd64 one, so list them in that order
+   left out). It sets `version`, then each `sha256` on the line after the url
+   of its tarball, found by the name's end (`-darwin_arm64.tar.gz`,
+   `-darwin_amd64.tar.gz`, `-linux_arm64.tar.gz`, `-linux_amd64.tar.gz`), so
+   each url needs its `sha256` right after it
