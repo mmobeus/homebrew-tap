@@ -32,12 +32,18 @@ class Yo < Formula
 
   def install
     bin.install "yo"
+    # The menu bar app (`yo app`), in the macOS tarballs from the release
+    # after 0.2.17. yo looks for it beside its own binary in the Cellar.
+    bin.install "yo.app" if OS.mac? && File.exist?("yo.app")
   end
 
   def caveats
     <<~EOS
       Run `yo setup` to install yo's skills, settings layer and statusline
       (and, once, a starting config). Run it again after upgrading.
+
+      On macOS, `yo app` opens the menu bar app. After upgrading, quit it
+      (its menu bar item's menu) and run `yo app` again.
     EOS
   end
 
