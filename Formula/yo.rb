@@ -1,7 +1,7 @@
 class Yo < Formula
   desc "Start, find and tear down coding sessions, each on its own git worktree"
   homepage "https://github.com/mmobeus/yo"
-  version "0.2.21"
+  version "0.2.22"
   license "MIT"
 
   depends_on "jq"
@@ -10,10 +10,10 @@ class Yo < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-darwin_arm64.tar.gz"
-      sha256 "89f9e4a5a032a2053fbe4b809369c78ff08fb39f7f78352aab27fb4d2ef51a07"
+      sha256 "4c6e03495f89ff0cbd8fa061386814c611d288c4c6dda5ea3a85c0d6062064ce"
     elsif Hardware::CPU.intel?
       url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-darwin_amd64.tar.gz"
-      sha256 "d5f9e9c1d0ac3430be285b85b1b6c73ec86180b6e5a42ffd24da2e1b73b4e1a6"
+      sha256 "ae8c51de7ca6fab8f755e1037475e53771c4170f3efe498efb58eadac1ce2ced"
     end
   end
 
@@ -23,10 +23,10 @@ class Yo < Formula
 
     if Hardware::CPU.arm?
       url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-linux_arm64.tar.gz"
-      sha256 "5153bb3ff8ace032db66868ecd554d5f941f6e8cbc9a24a5f0c842fe26992858"
+      sha256 "b2afffae2e69c8e2377ba810f88e1fdbb26ba9f28403efb04da35fe04a071002"
     elsif Hardware::CPU.intel?
       url "https://github.com/mmobeus/yo/releases/download/v#{version}/yo-linux_amd64.tar.gz"
-      sha256 "a2e2582983afa97cbcb0328223898621e147b3c3a59e1bf016b5a39a4979ff36"
+      sha256 "bf40297db3fe98a7834bc39321b13de050baf93f8d8d2b15fbb80ebbcef082a0"
     end
   end
 
